@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Base reset + premium feel */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 26%, transparent);
+}
+
+/* Smooth theme interpolation */
+:root,
+[data-theme="zen"] {
+  transition:
+    background-color var(--theme-transition-ms) var(--theme-ease),
+    color var(--theme-transition-ms) var(--theme-ease),
+    --bg var(--theme-transition-ms) var(--theme-ease),
+    --fg var(--theme-transition-ms) var(--theme-ease),
+    --fg-muted var(--theme-transition-ms) var(--theme-ease),
+    --panel var(--theme-transition-ms) var(--theme-ease),
+    --panel-border var(--theme-transition-ms) var(--theme-ease),
+    --accent var(--theme-transition-ms) var(--theme-ease);
+}
+
+/* Glass panel utility (used via className, not Tailwind plugin) */
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+}
+
+[data-theme="zen"] .glass {
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+}
+
+.glass--innerGlow {
+  position: relative;
+}
+
+.glass--innerGlow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--panel-inner);
+  opacity: 0.85;
+}
+
+/* Default scanline overlay */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  opacity: var(--scanline-opacity);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.02) 2px,
+      rgba(0, 0, 0, 0) 6px
+    );
+  mix-blend-mode: overlay;
+  transform: translateZ(0);
+}
+
+/* Inputs */
+.premium-input {
+  background: color-mix(in oklab, var(--panel-strong) 85%, transparent);
+  border: 1px solid color-mix(in oklab, var(--panel-border) 80%, transparent);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--panel-inner) 70%, transparent);
+  outline: none;
+  color: var(--fg);
+}
+
+.premium-input::placeholder {
+  color: var(--fg-muted);
+}
+
+.premium-input:focus-visible {
+  border-color: color-mix(in oklab, var(--accent) 78%, white 10%);
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--accent) 25%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--panel-inner) 70%, transparent);
+}
+
+/* Disable default cursor (we render our own) */
+body {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
